@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "skill": "agent-roster",
+  "created": "{{DATE}}",
+  "agents": ["{{AGENTS}}"],
+  "files": [
+    { "path": ".opencode/agents/{{AGENT}}.md", "sha256": "{{HASH}}" }
+  ]
+}

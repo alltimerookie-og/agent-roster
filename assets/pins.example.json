@@ -1,0 +1,10 @@
+{
+  "platform": "example-platform",
+  "catalog": "catalog.example.json",
+  "pins": [
+    {"agent": "build", "role": "build", "model": "provider/fast-free", "variant": "high"},
+    {"agent": "coder", "role": "coder", "model": "provider/measured-free", "variant": "high"},
+    {"agent": "ui", "role": "ui", "model": "provider/vision-free"},
+    {"agent": "explore", "role": "explore", "model": "provider/fast-free#none"}
+  ]
+}

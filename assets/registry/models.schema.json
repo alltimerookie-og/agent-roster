@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "agent-roster model registry",
+  "type": "object",
+  "required": ["version", "generated", "source", "models"],
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "generated": { "type": "string", "format": "date-time" },
+    "source": {
+      "type": "string",
+      "enum": ["LMArena", "SWE-bench Verified", "Artificial Analysis"]
+    },
+    "models": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "id", "context", "tier", "trains_on_inputs"],
+        "properties": {
+          "provider": { "type": "string" },
+          "id": { "type": "string" },
+          "variants": { "type": "array", "items": { "type": "string" } },
+          "context": { "type": "integer", "minimum": 1 },
+          "max_output": { "type": "integer", "minimum": 1 },
+          "tier": { "type": "string", "enum": ["free", "mixed", "paid"] },
+          "trains_on_inputs": { "type": "boolean" },
+          "modalities": { "type": "array", "items": { "type": "string" } },
+          "limits": { "type": "object" },
+          "benchmarks": {
+            "type": "object",
+            "properties": {
+              "lmarena": { "type": "number" },
+              "swe_bench_verified": { "type": "number" },
+              "artificial_analysis": { "type": "number" },
+              "source_url": { "type": "string" },
+              "retrieved": { "type": "string", "format": "date" }
+            }
+          },
+          "reachable": { "type": "boolean" },
+          "usage_limits": {
+            "type": "object",
+            "properties": {
+              "requests_per_day": { "type": ["integer", "null"], "minimum": 0 },
+              "tokens_per_day": { "type": ["integer", "null"], "minimum": 0 },
+              "reset_window_hours": { "type": ["integer", "null"], "minimum": 0 },
+              "source_type": { "type": "string", "enum": ["official", "directory", "community"] },
+              "source_url": { "type": "string" },
+              "retrieved": { "type": "string", "format": "date" },
+              "note": { "type": "string" }
+            }
+          },
+          "observed": {
+            "type": "object",
+            "properties": {
+              "tokens_in": { "type": "integer", "minimum": 0 },
+              "tokens_out": { "type": "integer", "minimum": 0 },
+              "requests": { "type": "integer", "minimum": 0 },
+              "max_tokens_single_call": { "type": "integer", "minimum": 0 },
+              "samples": { "type": "integer", "minimum": 0 },
+              "first_seen": { "type": "string" },
+              "last_seen": { "type": "string" }
+            }
+          }
+      }
+    }
+  }
+}

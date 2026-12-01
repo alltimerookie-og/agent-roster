@@ -1,0 +1,43 @@
+{
+  "platform": "example-platform",
+  "source": "https://example.com/api/models",
+  "date": "2026-11-28",
+  "models": [
+    {
+      "id": "provider/fast-free",
+      "context": 1048576,
+      "output": 65536,
+      "variants": ["none", "high"],
+      "vision": false,
+      "tools": true,
+      "tier": "unmeasured",
+      "bench": null,
+      "source": "https://example.com/api/models",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "provider/measured-free",
+      "context": 200000,
+      "output": 32000,
+      "variants": ["low", "high", "max"],
+      "vision": false,
+      "tools": true,
+      "tier": "measured",
+      "bench": 32,
+      "source": "https://example.com/benchmarks",
+      "date": "2026-11-28"
+    },
+    {
+      "id": "provider/vision-free",
+      "context": 262144,
+      "output": 65536,
+      "variants": [],
+      "vision": true,
+      "tools": true,
+      "tier": "unmeasured",
+      "bench": null,
+      "source": "https://example.com/api/models",
+      "date": "2026-11-28"
+    }
+  ]
+}
